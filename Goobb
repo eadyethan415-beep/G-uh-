@@ -1,0 +1,17 @@
+local tool = script.Parent
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local animation = Instance.new("Animation")
+animation.AnimationId = "rbxassetid://1234567890"  -- Replace with a real fist-pump or custom animation ID you upload
+
+tool.Equipped:Connect(function()
+    local track = humanoid:LoadAnimation(animation)
+    track:Play()
+    track.Looped = true
+end)
+
+tool.Unequipped:Connect(function()
+    -- stop animation
+end)
